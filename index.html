@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>IMTEX</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="nav">
+  <button class="brand" id="logoOpen" type="button" aria-haspopup="dialog" aria-controls="logoDialog"><img src="img/logo1.jpeg" alt=""><span>IMTEX</span></button>
+  <nav>
+    <a href="#inicio">Inicio</a>
+    <a href="#servicios">Servicios</a>
+    <a href="#nosotros">Nosotros</a>
+    <a href="#maps">Maps</a>
+    <a href="#contacto" class="btn small">Contacto</a>
+  </nav>
+</header>
+
+<dialog class="logo-dialog" id="logoDialog" aria-label="Logo IMTEX">
+  <div class="logo-card">
+    <button class="admin-trigger" id="adminOpen" type="button" aria-label="Abrir página de administración"></button>
+    <div class="logo-viewport" id="logoViewport">
+      <img id="logoPreview" src="img/logo1.jpeg" alt="Logo 1 de IMTEX" draggable="false">
+    </div>
+    <div class="logo-zoom-controls" id="logoZoomControls" hidden>
+      <button class="logo-zoom-button logo-zoom-reset" id="logoZoomReset" type="button" aria-label="Quitar zoom" title="Quitar zoom">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <circle cx="10.5" cy="10.5" r="6.5"></circle>
+          <path d="M7 10.5h7m2-2 5 5"></path>
+        </svg>
+      </button>
+      <output class="logo-zoom-value" id="logoZoomValue" for="logoZoom">1.0×</output>
+      <input id="logoZoom" type="range" min="1" max="5" step="0.1" value="1" aria-label="Nivel de zoom">
+      <button class="logo-zoom-button" id="logoZoomButton" type="button" aria-label="Acercar logo 2" title="Acercar logo 2">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <circle cx="10.5" cy="10.5" r="6.5"></circle>
+          <path d="M10.5 7v7m-3.5-3.5h7m2 2 5 5"></path>
+        </svg>
+      </button>
+      <p>Arrastra la imagen para desplazarte</p>
+    </div>
+    <div class="logo-actions">
+      <button class="btn" id="logoToggle" type="button">Ver propuesta</button>
+      <button class="btn" id="logoClose" type="button">Cerrar</button>
+    </div>
+  </div>
+</dialog>
+
+<main>
+  <section id="inicio" class="hero">
+    <div class="stage" id="stage">
+      <div class="bg" id="bgA"></div>
+      <div class="bg" id="bgB"></div>
+      <div class="shade"></div>
+      <div class="hero-content">
+        <p class="eyebrow">Bienvenido</p>
+        <h1>La seguridad de hacerlo bien</h1>
+        <p class="lead">Un espacio genérico para presentar tu marca, tus proyectos y tu historia con una imagen cuidada.</p>
+        <div class="actions">
+          <a href="#servicios" class="btn">Descubrir</a>
+          <a href="#contacto" class="btn ghost">Hablemos</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="reel-wrap">
+      <button class="arrow" id="prev" aria-label="Anterior">&#8249;</button>
+      <div class="reel" id="reel" aria-label="Carrete de imágenes"></div>
+      <button class="arrow" id="next" aria-label="Siguiente">&#8250;</button>
+    </div>
+  </section>
+
+  <section id="maps" class="section alt maps-section">
+    <div class="maps-content">
+      <div class="maps-intro">
+        <p class="maps-label">MAPS</p>
+        <h2>Compártenos la ubicación de donde nos necesitas y <span class="highlight">obtén una cotización al instante</span>.</h2>
+        <p class="maps-note">Pega un enlace de Google Maps para calcular la distancia por carretera.</p>
+      </div>
+      <div class="maps-guides" aria-label="Indicaciones para compartir una ubicación">
+        <div class="maps-guide-group">
+          <h3 class="maps-guide-title">Escritorio</h3>
+          <img src="img/indicaciones%201.jpg" alt="Indicaciones 1: primer paso para compartir una ubicación de Google Maps en escritorio">
+          <img src="img/indicaciones%202.png" alt="Indicaciones 2: segundo paso para compartir una ubicación de Google Maps en escritorio">
+        </div>
+        <div class="maps-guide-group">
+          <h3 class="maps-guide-title">Móvil</h3>
+          <img src="img/indicaciones%203.jpeg" alt="Indicaciones 3: compartir una ubicación desde Google Maps en móvil">
+        </div>
+      </div>
+      <form class="maps-form" id="mapsForm">
+        <label for="mapsLocation">Ubicación de Google Maps</label>
+        <input id="mapsLocation" name="location" type="text" inputmode="url" autocomplete="off" placeholder="Pega el enlace de Google Maps" required>
+        <button class="btn" type="submit">Calcular distancia</button>
+        <p class="maps-result" id="mapsResult" role="status" aria-live="polite" aria-atomic="true"></p>
+        <div class="maps-cost" id="mapsCost" hidden>
+          <strong>Costo de traslado</strong>
+          <span class="maps-cost-value" aria-hidden="true"></span>
+        </div>
+      </form>
+    </div>
+  </section>
+
+  <section id="servicios" class="section">
+    <h2>Servicios</h2>
+    <p class="sub">Descripción breve de lo que ofreces.</p>
+    <div class="cards">
+      <article><div class="ico">01</div><h3>Servicio uno</h3><p>Texto de ejemplo para describir este servicio con claridad y brevedad.</p></article>
+      <article><div class="ico">02</div><h3>Servicio dos</h3><p>Texto de ejemplo para describir este servicio con claridad y brevedad.</p></article>
+      <article><div class="ico">03</div><h3>Servicio tres</h3><p>Texto de ejemplo para describir este servicio con claridad y brevedad.</p></article>
+    </div>
+  </section>
+
+  <section id="nosotros" class="section alt">
+    <div class="about">
+      <div>
+        <h2>Nosotros</h2>
+        <p>Somos un equipo apasionado por crear experiencias memorables. Este texto es un marcador que podrás reemplazar con tu historia, valores y objetivos.</p>
+        <ul class="stats">
+          <li><strong>10+</strong><span>Años</span></li>
+          <li><strong>200</strong><span>Proyectos</span></li>
+          <li><strong>100%</strong><span>Compromiso</span></li>
+        </ul>
+      </div>
+      <img src="img/1.jpg" alt="Sobre nosotros">
+    </div>
+  </section>
+
+  <section id="contacto" class="section">
+    <h2>Contacto</h2>
+    <p class="sub">Escríbenos y te responderemos pronto.</p>
+    <form onsubmit="event.preventDefault(); this.reset(); alert('¡Gracias! Mensaje de ejemplo enviado.');">
+      <input type="text" placeholder="Nombre" required>
+      <input type="email" placeholder="Correo" required>
+      <textarea rows="4" placeholder="Mensaje" required></textarea>
+      <button class="btn" type="submit">Enviar</button>
+    </form>
+  </section>
+</main>
+
+<footer>© 2026 IMTEX · Todos los derechos reservados</footer>
+<script src="script.js"></script>
+</body>
+</html>
