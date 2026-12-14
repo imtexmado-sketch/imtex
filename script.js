@@ -413,7 +413,9 @@ function updateServiceLabels() {
 
     const status = document.createElement('span');
     status.textContent = position === 0 ? 'Anterior' : position === 2 ? 'Siguiente' : 'Actual';
-    label.append(status, document.createTextNode(card.dataset.title));
+    const title = document.createElement('strong');
+    title.textContent = card.dataset.title;
+    label.append(status, title);
     label.addEventListener('click', () => selectService(index));
     serviceLabels.appendChild(label);
   });
