@@ -1,7 +1,11 @@
-const images = Array.from({ length: 13 }, (_, i) => `img/${i + 1}.jpg`);
+const images = Array.from({ length: 13 }, (_, i) => `img/Carrete%20principal/${i + 1}.jpg`);
+document.querySelectorAll('img').forEach((image, index) => {
+  image.loading = index === 0 ? 'eager' : 'lazy';
+  image.decoding = 'async';
+});
 const reel = document.getElementById('reel');
 const layers = [document.getElementById('bgA'), document.getElementById('bgB')];
-let front = 0, current = -1, paused = false;
+let front = 0, current = -1;
 
 const logoDialog = document.getElementById('logoDialog');
 const logoPreview = document.getElementById('logoPreview');
@@ -18,6 +22,37 @@ let panX = 0;
 let panY = 0;
 let logoDrag;
 let logoCloseTimer;
+let logoCardSizeAnimation;
+
+function animateLogoCardResize(updateCard) {
+  const card = logoDialog.querySelector('.logo-card');
+  const start = card.getBoundingClientRect();
+  if (logoCardSizeAnimation) logoCardSizeAnimation.cancel();
+
+  updateCard();
+  const end = card.getBoundingClientRect();
+  if (!card.animate || (Math.abs(start.width - end.width) < 1 && Math.abs(start.height - end.height) < 1)) return;
+
+  card.style.overflow = 'hidden';
+  const animation = card.animate(
+    [
+      { width: `${start.width}px`, height: `${start.height}px` },
+      { width: `${end.width}px`, height: `${end.height}px` }
+    ],
+    {
+      duration: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 1 : 360,
+      easing: 'cubic-bezier(.2,.8,.2,1)'
+    }
+  );
+  logoCardSizeAnimation = animation;
+  const restoreOverflow = () => {
+    if (logoCardSizeAnimation !== animation) return;
+    card.style.overflow = '';
+    logoCardSizeAnimation = null;
+  };
+  animation.addEventListener('finish', restoreOverflow, { once: true });
+  animation.addEventListener('cancel', restoreOverflow, { once: true });
+}
 
 function updateLogoTransform() {
   const maxPanX = logoViewport.clientWidth * (zoomLevel - 1) / 2;
@@ -69,11 +104,13 @@ logoToggle.addEventListener('click', () => {
   showingLogo2 = !showingLogo2;
   logoPreview.classList.add('switching');
   setTimeout(() => {
-    logoPreview.src = showingLogo2 ? 'img/logo2.jpeg' : 'img/logo1.jpeg';
-    logoPreview.alt = `Logo ${showingLogo2 ? '2' : '1'} de IMTEX`;
-    logoToggle.textContent = showingLogo2 ? 'Volver' : 'Ver propuesta';
-    logoZoomControls.hidden = !showingLogo2;
-    resetLogoZoom();
+    animateLogoCardResize(() => {
+      logoPreview.src = showingLogo2 ? 'img/logo2.jpeg' : 'img/logo1.jpeg';
+      logoPreview.alt = `Logo ${showingLogo2 ? '2' : '1'} de IMTEX`;
+      logoToggle.textContent = showingLogo2 ? 'Volver' : 'Ver propuesta';
+      logoZoomControls.hidden = !showingLogo2;
+      resetLogoZoom();
+    });
     logoPreview.classList.remove('switching');
     logoPreview.classList.remove('logo-visible');
     requestAnimationFrame(() => logoPreview.classList.add('logo-visible'));
@@ -330,9 +367,157 @@ document.getElementById('prev').onclick = () => goTo(current - 1);
 document.getElementById('next').onclick = () => goTo(current + 1);
 
 const wrap = document.querySelector('.reel-wrap');
-wrap.addEventListener('mouseenter', () => paused = true);
-wrap.addEventListener('mouseleave', () => paused = false);
-setInterval(() => { if (!paused && !document.hidden) goTo(current + 1); }, 4000);
+let hoverPaused = false;
+let reelPaused = false;
+wrap.addEventListener('mouseenter', () => { hoverPaused = true; });
+wrap.addEventListener('mouseleave', () => { hoverPaused = false; });
+
+const reelToggle = document.getElementById('reelToggle');
+reelToggle.addEventListener('click', () => {
+  reelPaused = !reelPaused;
+  reelToggle.classList.toggle('is-paused', reelPaused);
+  reelToggle.setAttribute('aria-pressed', String(reelPaused));
+  reelToggle.setAttribute('aria-label', reelPaused ? 'Reanudar carrete' : 'Pausar carrete');
+});
+
+setInterval(() => { if (!hoverPaused && !reelPaused && !document.hidden) goTo(current + 1); }, 4000);
+
+const servicesReel = document.getElementById('servicesReel');
+const serviceCards = Array.from(document.querySelectorAll('.service-card'));
+const servicePreview = document.querySelector('.service-preview');
+const servicePreviewImage = document.getElementById('servicePreviewImage');
+const servicePreviewVideo = document.getElementById('servicePreviewVideo');
+const servicePreviewNumber = document.getElementById('servicePreviewNumber');
+const servicePreviewTitle = document.getElementById('servicePreviewTitle');
+let activeService = 0;
+let serviceMediaTimer;
+let serviceMediaIndex = 0;
+let serviceAutoTimer;
+let servicePaused = false;
+
+const getServiceMedia = card => {
+  try {
+    return JSON.parse(card.dataset.media || '[]');
+  } catch {
+    return [];
+  }
+};
+
+function selectService(index) {
+  if (!serviceCards.length) return;
+  activeService = (index + serviceCards.length) % serviceCards.length;
+  const card = serviceCards[activeService];
+  serviceCards.forEach((item, itemIndex) => item.classList.toggle('active', itemIndex === activeService));
+  const cardOffset = card.offsetLeft - (servicesReel.clientWidth - card.offsetWidth) / 2;
+  servicesReel.scrollTo({ left: cardOffset, behavior: 'smooth' });
+  serviceMediaIndex = 0;
+  clearTimeout(serviceMediaTimer);
+  servicePreviewNumber.textContent = String(activeService + 1).padStart(2, '0');
+  servicePreviewTitle.textContent = card.dataset.title;
+  showServiceMedia();
+}
+
+function showServiceMedia() {
+  if (!servicePreview || !servicePreviewImage || !servicePreviewVideo) return;
+  clearTimeout(serviceMediaTimer);
+  const media = getServiceMedia(serviceCards[activeService]);
+  if (!media.length) return;
+  const source = encodeURI(media[serviceMediaIndex % media.length]);
+  const isVideo = /\.mp4($|\?)/i.test(source);
+  servicePreview.classList.add('is-changing');
+
+  window.setTimeout(() => {
+    if (isVideo) {
+      servicePreviewVideo.pause();
+      servicePreviewVideo.hidden = false;
+      servicePreviewImage.hidden = true;
+      servicePreviewVideo.src = source;
+      servicePreviewVideo.loop = false;
+      servicePreviewVideo.currentTime = 0;
+      servicePreviewVideo.play().catch(() => {});
+    } else {
+      servicePreviewVideo.pause();
+      servicePreviewVideo.hidden = true;
+      servicePreviewVideo.removeAttribute('src');
+      servicePreviewImage.hidden = false;
+      servicePreviewImage.src = source;
+      servicePreviewImage.alt = serviceCards[activeService].dataset.title;
+      serviceMediaTimer = window.setTimeout(nextServiceMedia, 5000);
+    }
+    servicePreview.classList.remove('is-changing');
+  }, 280);
+}
+
+function nextServiceMedia() {
+  const media = getServiceMedia(serviceCards[activeService]);
+  if (!media.length) return;
+  serviceMediaIndex = (serviceMediaIndex + 1) % media.length;
+  showServiceMedia();
+}
+
+function previousServiceMedia() {
+  const media = getServiceMedia(serviceCards[activeService]);
+  if (!media.length) return;
+  serviceMediaIndex = (serviceMediaIndex - 1 + media.length) % media.length;
+  showServiceMedia();
+}
+
+servicePreviewVideo?.addEventListener('ended', nextServiceMedia);
+document.getElementById('serviceMediaPrev')?.addEventListener('click', previousServiceMedia);
+document.getElementById('serviceMediaNext')?.addEventListener('click', nextServiceMedia);
+
+serviceCards.forEach((card, index) => {
+  card.addEventListener('click', () => selectService(index));
+  card.addEventListener('keydown', event => {
+    if (event.key === 'Enter' || event.key === ' ') {
+      event.preventDefault();
+      selectService(index);
+    }
+  });
+});
+
+document.getElementById('servicesPrev')?.addEventListener('click', () => selectService(activeService - 1));
+document.getElementById('servicesNext')?.addEventListener('click', () => selectService(activeService + 1));
+selectService(0);
+
+const startServiceCarousel = () => {
+  clearInterval(serviceAutoTimer);
+  serviceAutoTimer = setInterval(() => {
+    if (!servicePaused && !document.hidden) {
+      selectService(activeService + 1);
+    }
+  }, 9000);
+};
+
+servicesReel?.addEventListener('mouseenter', () => { servicePaused = true; });
+servicesReel?.addEventListener('mouseleave', () => { servicePaused = false; });
+servicesReel?.addEventListener('focusin', () => { servicePaused = true; });
+servicesReel?.addEventListener('focusout', () => { servicePaused = false; });
+document.querySelector('.service-preview')?.addEventListener('mouseenter', () => { servicePaused = true; });
+document.querySelector('.service-preview')?.addEventListener('mouseleave', () => { servicePaused = false; });
+startServiceCarousel();
+
+const constructionIntro = document.getElementById('constructionIntro');
+history.replaceState(null, '', window.location.pathname);
+window.scrollTo({ top: 0, left: 0, behavior: 'auto' });
+
+const closeConstructionIntro = () => {
+  if (!constructionIntro) return;
+  constructionIntro.classList.add('is-opening');
+  document.body.classList.remove('page-loading');
+  document.body.classList.add('page-ready');
+  history.replaceState(null, '', window.location.pathname);
+  window.scrollTo({ top: 0, left: 0, behavior: 'auto' });
+  window.setTimeout(() => constructionIntro.remove(), 250);
+};
+
+if (constructionIntro) {
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    window.setTimeout(closeConstructionIntro, 1750);
+  } else {
+    window.setTimeout(closeConstructionIntro, 1750);
+  }
+}
 
 setBackground(0);
 centerThumb(0, false);

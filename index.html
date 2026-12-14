@@ -5,8 +5,30 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>IMTEX</title>
 <link rel="stylesheet" href="style.css">
+<link rel="preload" as="image" href="img/Carrete%20principal/1.jpg" fetchpriority="high">
 </head>
-<body>
+<body class="page-loading">
+<div class="construction-intro" id="constructionIntro" aria-label="Cargando página">
+  <div class="construction-loader" aria-hidden="true">
+    <div class="symmetry-frame">
+      <span class="frame-corner corner-tl"></span>
+      <span class="frame-corner corner-tr"></span>
+      <span class="frame-corner corner-bl"></span>
+      <span class="frame-corner corner-br"></span>
+      <div class="symmetry-side side-left">
+        <i></i><i></i><i></i>
+      </div>
+      <div class="symmetry-center">
+        <span class="loader-brand-mark"></span>
+        <strong>IMTEX</strong>
+      </div>
+      <div class="symmetry-side side-right">
+        <i></i><i></i><i></i>
+      </div>
+    </div>
+    <div class="symmetry-progress"><i></i></div>
+  </div>
+</div>
 <header class="nav">
   <button class="brand" id="logoOpen" type="button" aria-haspopup="dialog" aria-controls="logoDialog"><img src="img/logo1.jpeg" alt=""><span>IMTEX</span></button>
   <nav>
@@ -20,6 +42,11 @@
 
 <dialog class="logo-dialog" id="logoDialog" aria-label="Logo IMTEX">
   <div class="logo-card">
+    <button class="logo-close" id="logoClose" type="button" aria-label="Cerrar visualización del logo">
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path d="m6 6 12 12M18 6 6 18"></path>
+      </svg>
+    </button>
     <button class="admin-trigger" id="adminOpen" type="button" aria-label="Abrir página de administración"></button>
     <div class="logo-viewport" id="logoViewport">
       <img id="logoPreview" src="img/logo1.jpeg" alt="Logo 1 de IMTEX" draggable="false">
@@ -43,33 +70,93 @@
     </div>
     <div class="logo-actions">
       <button class="btn" id="logoToggle" type="button">Ver propuesta</button>
-      <button class="btn" id="logoClose" type="button">Cerrar</button>
     </div>
   </div>
 </dialog>
 
 <main>
   <section id="inicio" class="hero">
+    <div class="hero-copy">
+      <div class="hero-content">
+        <h1>La seguridad de hacerlo bien</h1>
+        <p class="hero-description">Somos una empresa especializada en infraestructura vial.<br>Nos dedicamos a ofrecer soluciones integrales en terracerías, pavimentación y obra civil complementaria.</p>
+      </div>
+      <div class="reel-wrap">
+        <button class="arrow" id="prev" aria-label="Anterior">&#8249;</button>
+        <div class="reel" id="reel" aria-label="Carrete de imágenes"></div>
+        <button class="arrow" id="next" aria-label="Siguiente">&#8250;</button>
+        <button class="reel-toggle" id="reelToggle" type="button" aria-label="Pausar carrete" aria-pressed="false">
+          <span class="pause-icon" aria-hidden="true"><i></i><i></i></span>
+        </button>
+      </div>
+    </div>
+
     <div class="stage" id="stage">
       <div class="bg" id="bgA"></div>
       <div class="bg" id="bgB"></div>
       <div class="shade"></div>
-      <div class="hero-content">
-        <p class="eyebrow">Bienvenido</p>
-        <h1>La seguridad de hacerlo bien</h1>
-        <p class="lead">Un espacio genérico para presentar tu marca, tus proyectos y tu historia con una imagen cuidada.</p>
-        <div class="actions">
-          <a href="#servicios" class="btn">Descubrir</a>
-          <a href="#contacto" class="btn ghost">Hablemos</a>
+    </div>
+  </section>
+
+  <section id="servicios" class="section">
+    <h2>Servicios</h2>
+    <div class="services-layout">
+      <div class="services-reel-wrap">
+        <button class="services-arrow" id="servicesPrev" type="button" aria-label="Servicios anteriores">&#8249;</button>
+        <div class="services-reel" id="servicesReel">
+          <article class="service-card active" data-index="0" data-title="Terracerías y bases" data-media='["img/Terracerías y bases/1.jpeg","img/Terracerías y bases/2.jpeg","img/Terracerías y bases/3.jpeg","img/Terracerías y bases/4.jpeg","img/Terracerías y bases/5.jpeg","img/Terracerías y bases/6.mp4"]' tabindex="0"><div class="ico">01</div><h3>Terracerías y bases</h3><p>Preparación de terrenos, excavaciones, nivelación, compactación, estabilización y construcción de caminos.</p></article>
+          <article class="service-card" data-index="1" data-title="Pavimentación" data-media='["img/Pavimentación/1.mp4","img/Pavimentación/2.mp4","img/Pavimentación/3.jpeg","img/Pavimentación/4.jpeg"]' tabindex="0"><div class="ico">02</div><h3>Pavimentación</h3><p>Asfalto, concreto hidráulico y adocreto. También realizamos bacheo, fresado y rehabilitación de vialidades.</p></article>
+          <article class="service-card" data-index="2" data-title="Maquinaria pesada" data-media='["img/Maquinaria pesada/1.jpeg","img/Maquinaria pesada/2.mp4","img/Maquinaria pesada/3.mp4","img/Maquinaria pesada/4.jpeg","img/Maquinaria pesada/5.jpeg","img/Maquinaria pesada/6.jpeg","img/Maquinaria pesada/7.jpeg","img/Maquinaria pesada/8.jpeg"]' tabindex="0"><div class="ico">03</div><h3>Maquinaria pesada</h3><p>Renta de retroexcavadoras, excavadoras, motoconformadoras, compactadores y equipos para pavimentación.</p></article>
+          <article class="service-card" data-index="3" data-title="Maquinaria ligera" data-media='["img/Maquinaria ligera/1.mp4"]' tabindex="0"><div class="ico">04</div><h3>Maquinaria ligera</h3><p>Bailarinas, placas vibratorias, revolvedoras, vibradores, cortadoras y cimbras para trabajos complementarios.</p></article>
+          <article class="service-card" data-index="4" data-title="Transporte especializado" data-media='["img/Transporte especializado/1.jpeg","img/Transporte especializado/2.jpeg","img/Transporte especializado/3.jpeg","img/Transporte especializado/4.jpeg","img/Transporte especializado/6.jpeg"]' tabindex="0"><div class="ico">05</div><h3>Transporte especializado</h3><p>Traslado de maquinaria en lowboy, acarreo de materiales, suministro de agua y movilización local o regional.</p></article>
+          <article class="service-card" data-index="5" data-title="Obra civil complementaria" data-media='["img/Obra civil complementaria/1.mp4"]' tabindex="0"><div class="ico">06</div><h3>Obra civil complementaria</h3><p>Guarniciones, banquetas, drenaje pluvial, infraestructura sanitaria, demoliciones y obras de urbanización.</p></article>
+        </div>
+        <button class="services-arrow" id="servicesNext" type="button" aria-label="Servicios siguientes">&#8250;</button>
+      </div>
+      <div class="service-preview">
+        <img id="servicePreviewImage" src="img/Terracerías y bases/1.jpeg" alt="Terracerías y bases">
+        <video id="servicePreviewVideo" muted loop playsinline preload="metadata" aria-label="Video de maquinaria ligera" hidden></video>
+        <div class="service-preview-controls" aria-label="Control de medios">
+          <button id="serviceMediaPrev" type="button" aria-label="Imagen o video anterior">&#8249;</button>
+          <button id="serviceMediaNext" type="button" aria-label="Imagen o video siguiente">&#8250;</button>
+        </div>
+        <div class="service-preview-overlay">
+          <span id="servicePreviewNumber">01</span>
+          <strong id="servicePreviewTitle">Terracerías y bases</strong>
         </div>
       </div>
     </div>
+  </section>
 
-    <div class="reel-wrap">
-      <button class="arrow" id="prev" aria-label="Anterior">&#8249;</button>
-      <div class="reel" id="reel" aria-label="Carrete de imágenes"></div>
-      <button class="arrow" id="next" aria-label="Siguiente">&#8250;</button>
+  <section id="nosotros" class="section alt">
+    <div class="about">
+      <div>
+        <h2>Nosotros</h2>
+        <p>Trabajamos en proyectos públicos y privados combinando experiencia, capacidad operativa y conocimiento profesional para entregar soluciones eficientes, estéticas y confiables.</p>
+        <div class="mission-vision">
+          <article>
+            <span>Misión</span>
+            <p>Brindar soluciones constructivas eficientes, atención profesional y procesos adecuados a las necesidades de nuestros clientes.</p>
+          </article>
+          <article>
+            <span>Visión</span>
+            <p>Integrar experiencia, brindar maquinaria, personal y conocimiento especializado para resolver los retos de cada proyecto.</p>
+          </article>
+        </div>
+      </div>
+      <img src="img/obras/0.1.jpeg" alt="Sobre nosotros" loading="lazy" decoding="async">
     </div>
+  </section>
+
+  <section id="contacto" class="section">
+    <h2>Contacto</h2>
+    <p class="sub">Escríbenos y te responderemos pronto.</p>
+    <form onsubmit="event.preventDefault(); this.reset(); alert('¡Gracias! Mensaje de ejemplo enviado.');">
+      <input type="text" placeholder="Nombre" required>
+      <input type="email" placeholder="Correo" required>
+      <textarea rows="4" placeholder="Mensaje" required></textarea>
+      <button class="btn" type="submit">Enviar</button>
+    </form>
   </section>
 
   <section id="maps" class="section alt maps-section">
@@ -82,12 +169,12 @@
       <div class="maps-guides" aria-label="Indicaciones para compartir una ubicación">
         <div class="maps-guide-group">
           <h3 class="maps-guide-title">Escritorio</h3>
-          <img src="img/indicaciones%201.jpg" alt="Indicaciones 1: primer paso para compartir una ubicación de Google Maps en escritorio">
-          <img src="img/indicaciones%202.png" alt="Indicaciones 2: segundo paso para compartir una ubicación de Google Maps en escritorio">
+          <img src="img/indicaciones%201.jpg" alt="Indicaciones 1: primer paso para compartir una ubicación de Google Maps en escritorio" loading="lazy" decoding="async">
+          <img src="img/indicaciones%202.png" alt="Indicaciones 2: segundo paso para compartir una ubicación de Google Maps en escritorio" loading="lazy" decoding="async">
         </div>
         <div class="maps-guide-group">
           <h3 class="maps-guide-title">Móvil</h3>
-          <img src="img/indicaciones%203.jpeg" alt="Indicaciones 3: compartir una ubicación desde Google Maps en móvil">
+          <img src="img/indicaciones%203.jpeg" alt="Indicaciones 3: compartir una ubicación desde Google Maps en móvil" loading="lazy" decoding="async">
         </div>
       </div>
       <form class="maps-form" id="mapsForm">
@@ -101,42 +188,6 @@
         </div>
       </form>
     </div>
-  </section>
-
-  <section id="servicios" class="section">
-    <h2>Servicios</h2>
-    <p class="sub">Descripción breve de lo que ofreces.</p>
-    <div class="cards">
-      <article><div class="ico">01</div><h3>Servicio uno</h3><p>Texto de ejemplo para describir este servicio con claridad y brevedad.</p></article>
-      <article><div class="ico">02</div><h3>Servicio dos</h3><p>Texto de ejemplo para describir este servicio con claridad y brevedad.</p></article>
-      <article><div class="ico">03</div><h3>Servicio tres</h3><p>Texto de ejemplo para describir este servicio con claridad y brevedad.</p></article>
-    </div>
-  </section>
-
-  <section id="nosotros" class="section alt">
-    <div class="about">
-      <div>
-        <h2>Nosotros</h2>
-        <p>Somos un equipo apasionado por crear experiencias memorables. Este texto es un marcador que podrás reemplazar con tu historia, valores y objetivos.</p>
-        <ul class="stats">
-          <li><strong>10+</strong><span>Años</span></li>
-          <li><strong>200</strong><span>Proyectos</span></li>
-          <li><strong>100%</strong><span>Compromiso</span></li>
-        </ul>
-      </div>
-      <img src="img/1.jpg" alt="Sobre nosotros">
-    </div>
-  </section>
-
-  <section id="contacto" class="section">
-    <h2>Contacto</h2>
-    <p class="sub">Escríbenos y te responderemos pronto.</p>
-    <form onsubmit="event.preventDefault(); this.reset(); alert('¡Gracias! Mensaje de ejemplo enviado.');">
-      <input type="text" placeholder="Nombre" required>
-      <input type="email" placeholder="Correo" required>
-      <textarea rows="4" placeholder="Mensaje" required></textarea>
-      <button class="btn" type="submit">Enviar</button>
-    </form>
   </section>
 </main>
 
