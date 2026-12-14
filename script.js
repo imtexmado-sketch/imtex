@@ -389,9 +389,35 @@ const servicePreviewImage = document.getElementById('servicePreviewImage');
 const servicePreviewVideo = document.getElementById('servicePreviewVideo');
 const servicePreviewNumber = document.getElementById('servicePreviewNumber');
 const servicePreviewTitle = document.getElementById('servicePreviewTitle');
+const serviceLabels = document.getElementById('serviceLabels');
 let activeService = 0;
 let serviceMediaTimer;
 let serviceMediaIndex = 0;
+let serviceScrollTimer;
+
+function updateServiceLabels() {
+  if (!serviceLabels || !serviceCards.length) return;
+  const previousIndex = (activeService - 1 + serviceCards.length) % serviceCards.length;
+  const nextIndex = (activeService + 1) % serviceCards.length;
+  const indexes = [previousIndex, activeService, nextIndex];
+  serviceLabels.replaceChildren();
+
+  indexes.forEach((index, position) => {
+    const card = serviceCards[index];
+    const label = document.createElement('button');
+    label.type = 'button';
+    label.className = `service-label${position === 1 ? ' active' : ''}`;
+    label.dataset.serviceIndex = String(index);
+    label.setAttribute('aria-label', `${position === 0 ? 'Anterior: ' : position === 2 ? 'Siguiente: ' : 'Actual: '}${card.dataset.title}`);
+    if (position === 1) label.setAttribute('aria-current', 'true');
+
+    const status = document.createElement('span');
+    status.textContent = position === 0 ? 'Anterior' : position === 2 ? 'Siguiente' : 'Actual';
+    label.append(status, document.createTextNode(card.dataset.title));
+    label.addEventListener('click', () => selectService(index));
+    serviceLabels.appendChild(label);
+  });
+}
 
 const getServiceMedia = card => {
   try {
@@ -406,6 +432,7 @@ function selectService(index) {
   activeService = (index + serviceCards.length) % serviceCards.length;
   const card = serviceCards[activeService];
   serviceCards.forEach((item, itemIndex) => item.classList.toggle('active', itemIndex === activeService));
+  updateServiceLabels();
   const cardOffset = card.offsetLeft - (servicesReel.clientWidth - card.offsetWidth) / 2;
   servicesReel.scrollTo({ left: cardOffset, behavior: 'smooth' });
   serviceMediaIndex = 0;
@@ -476,6 +503,27 @@ serviceCards.forEach((card, index) => {
 
 document.getElementById('servicesPrev')?.addEventListener('click', () => selectService(activeService - 1));
 document.getElementById('servicesNext')?.addEventListener('click', () => selectService(activeService + 1));
+
+servicesReel?.addEventListener('scroll', () => {
+  clearTimeout(serviceScrollTimer);
+  serviceScrollTimer = window.setTimeout(() => {
+    const center = servicesReel.scrollLeft + servicesReel.clientWidth / 2;
+    let nearestIndex = activeService;
+    let nearestDistance = Number.POSITIVE_INFINITY;
+
+    serviceCards.forEach((card, index) => {
+      const cardCenter = card.offsetLeft + card.offsetWidth / 2;
+      const distance = Math.abs(cardCenter - center);
+      if (distance < nearestDistance) {
+        nearestDistance = distance;
+        nearestIndex = index;
+      }
+    });
+
+    if (nearestIndex !== activeService) selectService(nearestIndex);
+  }, 180);
+});
+
 selectService(0);
 
 
