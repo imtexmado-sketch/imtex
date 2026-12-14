@@ -392,8 +392,6 @@ const servicePreviewTitle = document.getElementById('servicePreviewTitle');
 let activeService = 0;
 let serviceMediaTimer;
 let serviceMediaIndex = 0;
-let serviceAutoTimer;
-let servicePaused = false;
 
 const getServiceMedia = card => {
   try {
@@ -480,22 +478,6 @@ document.getElementById('servicesPrev')?.addEventListener('click', () => selectS
 document.getElementById('servicesNext')?.addEventListener('click', () => selectService(activeService + 1));
 selectService(0);
 
-const startServiceCarousel = () => {
-  clearInterval(serviceAutoTimer);
-  serviceAutoTimer = setInterval(() => {
-    if (!servicePaused && !document.hidden) {
-      selectService(activeService + 1);
-    }
-  }, 9000);
-};
-
-servicesReel?.addEventListener('mouseenter', () => { servicePaused = true; });
-servicesReel?.addEventListener('mouseleave', () => { servicePaused = false; });
-servicesReel?.addEventListener('focusin', () => { servicePaused = true; });
-servicesReel?.addEventListener('focusout', () => { servicePaused = false; });
-document.querySelector('.service-preview')?.addEventListener('mouseenter', () => { servicePaused = true; });
-document.querySelector('.service-preview')?.addEventListener('mouseleave', () => { servicePaused = false; });
-startServiceCarousel();
 
 const constructionIntro = document.getElementById('constructionIntro');
 history.replaceState(null, '', window.location.pathname);
