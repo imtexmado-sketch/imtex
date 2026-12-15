@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>IMTEX</title>
 <link rel="stylesheet" href="style.css">
-<link rel="preload" as="image" href="img/Carrete%20principal/1.jpg" fetchpriority="high">
+<link rel="preload" as="image" href="img/Carrusel%20maquinaria/1.jpg" fetchpriority="high">
 </head>
 <body class="page-loading">
 <div class="construction-intro" id="constructionIntro" aria-label="Cargando página">
@@ -20,6 +20,7 @@
       </div>
       <div class="symmetry-center">
         <span class="loader-brand-mark"></span>
+        <em class="loader-slogan">La seguridad de hacerlo bien</em>
         <strong>IMTEX</strong>
       </div>
       <div class="symmetry-side side-right">
@@ -31,12 +32,11 @@
   </div>
 </div>
 <header class="nav">
-  <button class="brand" id="logoOpen" type="button" aria-haspopup="dialog" aria-controls="logoDialog"><img src="img/logo1.jpeg" alt=""><span>IMTEX</span></button>
+  <button class="brand" id="logoOpen" type="button" aria-haspopup="dialog" aria-controls="logoDialog"><img src="img/logo camino.jpeg" alt="Logo IMTEX"><span>IMTEX</span></button>
   <nav>
-    <a href="#inicio">Inicio</a>
     <a href="#servicios">Servicios</a>
+    <a href="#inicio">Maquinaria</a>
     <a href="#nosotros">Nosotros</a>
-    <a href="#maps">Maps</a>
     <a href="#contacto" class="btn small">Contacto</a>
   </nav>
 </header>
@@ -50,7 +50,7 @@
     </button>
     <button class="admin-trigger" id="adminOpen" type="button" aria-label="Abrir página de administración"></button>
     <div class="logo-viewport" id="logoViewport">
-      <img id="logoPreview" src="img/logo1.jpeg" alt="Logo 1 de IMTEX" draggable="false">
+      <img id="logoPreview" src="img/logo camino.jpeg" alt="Logo camino de IMTEX" draggable="false">
     </div>
     <div class="logo-zoom-controls" id="logoZoomControls" hidden>
       <button class="logo-zoom-button logo-zoom-reset" id="logoZoomReset" type="button" aria-label="Quitar zoom" title="Quitar zoom">
@@ -69,18 +69,17 @@
       </button>
       <p>Arrastra la imagen para desplazarte</p>
     </div>
-    <div class="logo-actions">
-      <button class="btn" id="logoToggle" type="button">Ver propuesta</button>
-    </div>
   </div>
 </dialog>
 
 <main>
   <section id="inicio" class="hero">
-    <div class="hero-copy">
-      <div class="hero-content">
-        <h1>La seguridad de hacerlo bien</h1>
-        <p class="hero-description">Somos una empresa especializada en infraestructura vial.<br>Nos dedicamos a ofrecer soluciones integrales en terracerías, pavimentación y obra civil complementaria.</p>
+    <div class="machinery-composition">
+      <p class="eyebrow">Nuestras máquinas</p>
+      <div class="stage" id="stage">
+        <div class="bg" id="bgA"></div>
+        <div class="bg" id="bgB"></div>
+        <div class="shade"></div>
       </div>
       <div class="reel-wrap">
         <button class="arrow" id="prev" aria-label="Anterior">&#8249;</button>
@@ -91,16 +90,17 @@
         </button>
       </div>
     </div>
+  </section>
 
-    <div class="stage" id="stage">
-      <div class="bg" id="bgA"></div>
-      <div class="bg" id="bgB"></div>
-      <div class="shade"></div>
+  <section class="page-intro" aria-labelledby="page-intro-title">
+    <div class="page-intro-content">
+      <h1 id="page-intro-title">Soluciones en infraestructura vial</h1>
+      <p>Somos una empresa especializada en infraestructura vial.<br>Nos dedicamos a ofrecer soluciones integrales en terracerías, pavimentación y obra civil complementaria.</p>
     </div>
   </section>
 
   <section id="servicios" class="section">
-    <h2>Servicios</h2>
+    <h2>Nuestros servicios</h2>
     <nav class="service-labels" id="serviceLabels" aria-label="Navegación de servicios"></nav>
     <div class="services-layout">
       <div class="services-reel-wrap">
@@ -150,46 +150,44 @@
     </div>
   </section>
 
-  <section id="maps" class="section alt maps-section">
-    <div class="maps-content">
-      <div class="maps-intro">
-        <p class="maps-label">MAPS</p>
-        <h2>Compártenos la ubicación de donde nos necesitas y <span class="highlight">obtén una cotización al instante</span>.</h2>
-        <p class="maps-note">Pega un enlace de Google Maps para calcular la distancia por carretera.</p>
-      </div>
-      <div class="maps-guides" aria-label="Indicaciones para compartir una ubicación">
-        <div class="maps-guide-group">
-          <h3 class="maps-guide-title">PC</h3>
-          <img src="img/indicaciones%201.jpg" alt="Indicaciones 1: primer paso para compartir una ubicación de Google Maps en escritorio" loading="lazy" decoding="async">
-          <img src="img/indicaciones%202.png" alt="Indicaciones 2: segundo paso para compartir una ubicación de Google Maps en escritorio" loading="lazy" decoding="async">
+  <section id="contacto" class="section">
+    <div class="contact-heading">
+      <p class="eyebrow">Hablemos de tu proyecto</p>
+      <h2>Contacto</h2>
+      <p class="sub">Dinos qué necesitas y nuestro equipo te responderá con una propuesta adecuada.</p>
+    </div>
+    <div class="contact-layout">
+      <aside class="contact-info">
+        <p class="contact-info-label">Comunicación directa</p>
+        <h3>Estamos listos para atender tu proyecto</h3>
+        <p>Atención personalizada para obras, maquinaria y transporte especializado.</p>
+        <div class="contact-phone">
+          <span>WhatsApp</span>
+          <strong>241 104 9022</strong>
         </div>
-        <div class="maps-guide-group">
-          <h3 class="maps-guide-title">Móvil</h3>
-          <img src="img/indicaciones%203.jpeg" alt="Indicaciones 3: compartir una ubicación desde Google Maps en móvil" loading="lazy" decoding="async">
+        <a class="whatsapp-button" href="https://wa.me/522411049022?text=Hola%2C%20quiero%20solicitar%20informaci%C3%B3n%20sobre%20sus%20servicios." target="_blank" rel="noopener noreferrer">
+          <img src="img/logo whatsapp.png" alt="" aria-hidden="true">
+          <span>Contactar por WhatsApp</span>
+        </a>
+      </aside>
+      <form class="contact-form" onsubmit="event.preventDefault(); this.reset(); alert('¡Gracias! Mensaje de ejemplo enviado.');">
+        <div class="contact-form-grid">
+          <label>
+            <span>Nombre</span>
+            <input type="text" placeholder="Tu nombre" required>
+          </label>
+          <label>
+            <span>Correo</span>
+            <input type="email" placeholder="correo@ejemplo.com" required>
+          </label>
         </div>
-      </div>
-      <form class="maps-form" id="mapsForm">
-        <label for="mapsLocation">Ubicación de Google Maps</label>
-        <input id="mapsLocation" name="location" type="text" inputmode="url" autocomplete="off" placeholder="Pega el enlace de Google Maps" required>
-        <button class="btn" type="submit">Calcular distancia</button>
-        <p class="maps-result" id="mapsResult" role="status" aria-live="polite" aria-atomic="true"></p>
-        <div class="maps-cost" id="mapsCost" hidden>
-          <strong>Costo de traslado</strong>
-          <span class="maps-cost-value" aria-hidden="true"></span>
-        </div>
+        <label>
+          <span>Mensaje</span>
+          <textarea rows="5" placeholder="Cuéntanos cómo podemos ayudarte" required></textarea>
+        </label>
+        <button class="btn" type="submit">Enviar mensaje</button>
       </form>
     </div>
-  </section>
-
-  <section id="contacto" class="section">
-    <h2>Contacto</h2>
-    <p class="sub">Escríbenos y te responderemos pronto.</p>
-    <form onsubmit="event.preventDefault(); this.reset(); alert('¡Gracias! Mensaje de ejemplo enviado.');">
-      <input type="text" placeholder="Nombre" required>
-      <input type="email" placeholder="Correo" required>
-      <textarea rows="4" placeholder="Mensaje" required></textarea>
-      <button class="btn" type="submit">Enviar</button>
-    </form>
   </section>
 </main>
 

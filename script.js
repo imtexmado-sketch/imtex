@@ -1,4 +1,4 @@
-const images = Array.from({ length: 13 }, (_, i) => `img/Carrete%20principal/${i + 1}.jpg`);
+const images = Array.from({ length: 13 }, (_, i) => `img/Carrusel%20maquinaria/${i + 1}.jpg`);
 document.querySelectorAll('img').forEach((image, index) => {
   image.loading = index === 0 ? 'eager' : 'lazy';
   image.decoding = 'async';
@@ -9,7 +9,6 @@ let front = 0, current = -1;
 
 const logoDialog = document.getElementById('logoDialog');
 const logoPreview = document.getElementById('logoPreview');
-const logoToggle = document.getElementById('logoToggle');
 const logoViewport = document.getElementById('logoViewport');
 const logoZoomControls = document.getElementById('logoZoomControls');
 const logoZoomButton = document.getElementById('logoZoomButton');
@@ -90,31 +89,14 @@ document.getElementById('logoOpen').addEventListener('click', () => {
   clearTimeout(logoCloseTimer);
   logoDialog.classList.remove('closing');
   showingLogo2 = false;
-  logoPreview.src = 'img/logo1.jpeg';
-  logoPreview.alt = 'Logo 1 de IMTEX';
+  logoPreview.src = 'img/logo camino.jpeg';
+  logoPreview.alt = 'Logo camino de IMTEX';
   logoPreview.classList.remove('logo-visible', 'switching', 'zoomed');
-  logoToggle.textContent = 'Ver propuesta';
   logoZoomControls.hidden = true;
   resetLogoZoom();
   logoDialog.showModal();
   requestAnimationFrame(() => logoPreview.classList.add('logo-visible'));
   document.getElementById('logoClose').focus();
-});
-logoToggle.addEventListener('click', () => {
-  showingLogo2 = !showingLogo2;
-  logoPreview.classList.add('switching');
-  setTimeout(() => {
-    animateLogoCardResize(() => {
-      logoPreview.src = showingLogo2 ? 'img/logo2.jpeg' : 'img/logo1.jpeg';
-      logoPreview.alt = `Logo ${showingLogo2 ? '2' : '1'} de IMTEX`;
-      logoToggle.textContent = showingLogo2 ? 'Volver' : 'Ver propuesta';
-      logoZoomControls.hidden = !showingLogo2;
-      resetLogoZoom();
-    });
-    logoPreview.classList.remove('switching');
-    logoPreview.classList.remove('logo-visible');
-    requestAnimationFrame(() => logoPreview.classList.add('logo-visible'));
-  }, 180);
 });
 logoZoom.addEventListener('input', () => {
   zoomLevel = Number(logoZoom.value);
@@ -178,143 +160,6 @@ logoDialog.addEventListener('cancel', event => {
 });
 logoDialog.addEventListener('click', event => {
   if (event.target === logoDialog) closeLogoDialog();
-});
-
-const mapsForm = document.getElementById('mapsForm');
-const mapsResult = document.getElementById('mapsResult');
-const mapsCost = document.getElementById('mapsCost');
-const mapsSubmit = mapsForm.querySelector('button[type="submit"]');
-const origin = { latitude: 19.314332, longitude: -98.1871709 };
-
-function extractMapCoordinates(value) {
-  const input = value.trim();
-  const coordinatesPattern = /^\s*(-?\d{1,2}(?:\.\d+)?)\s*,\s*(-?\d{1,3}(?:\.\d+)?)\s*$/;
-  let match = input.match(coordinatesPattern);
-  let latitude, longitude;
-
-  if (match) {
-    latitude = Number(match[1]);
-    longitude = Number(match[2]);
-  } else {
-    let url;
-    try {
-      url = new URL(input);
-    } catch {
-      throw new Error('Pega un enlace de Google Maps o coordenadas en formato latitud, longitud.');
-    }
-
-    const hostname = url.hostname.toLowerCase();
-    if (hostname === 'maps.app.goo.gl' || hostname === 'goo.gl') {
-      throw new Error('Los enlaces cortos no se pueden leer aquí. Ábrelos en Google Maps y copia el enlace completo.');
-    }
-    if (hostname !== 'google.com' && !hostname.endsWith('.google.com')) {
-      throw new Error('Usa un enlace de Google Maps o escribe las coordenadas.');
-    }
-
-    match = url.href.match(/@(-?\d{1,2}(?:\.\d+)?),(-?\d{1,3}(?:\.\d+)?)/)
-      || url.href.match(/!3d(-?\d{1,2}(?:\.\d+)?)!4d(-?\d{1,3}(?:\.\d+)?)/);
-
-    if (!match) {
-      const location = ['query', 'q', 'll', 'destination']
-        .map(key => url.searchParams.get(key))
-        .find(Boolean);
-      match = location && location.match(coordinatesPattern);
-    }
-
-    if (!match) {
-      throw new Error('No encontré coordenadas en el enlace. Comparte una ubicación de Maps con coordenadas o ingrésalas manualmente.');
-    }
-    latitude = Number(match[1]);
-    longitude = Number(match[2]);
-  }
-
-  if (!Number.isFinite(latitude) || !Number.isFinite(longitude) || Math.abs(latitude) > 90 || Math.abs(longitude) > 180) {
-    throw new Error('Las coordenadas no son válidas. Revisa la latitud y la longitud.');
-  }
-  return { latitude, longitude };
-}
-
-async function resolveMapCoordinates(value) {
-  const input = value.trim();
-  let url;
-  try {
-    url = new URL(input);
-  } catch {
-    return extractMapCoordinates(input);
-  }
-
-  const hostname = url.hostname.toLowerCase();
-  if (hostname !== 'maps.app.goo.gl' && hostname !== 'goo.gl') {
-    return extractMapCoordinates(input);
-  }
-
-  const controller = new AbortController();
-  const timeout = setTimeout(() => controller.abort(), 10000);
-  let response;
-  try {
-    response = await fetch(`https://unshorten.me/json/${encodeURIComponent(input)}`, {
-      signal: controller.signal
-    });
-  } catch (error) {
-    if (error.name === 'AbortError') {
-      throw new Error('El resolvedor tardó demasiado. Inténtalo de nuevo o pega las coordenadas.');
-    }
-    if (error instanceof TypeError) {
-      throw new Error('No se pudo conectar con el resolvedor de enlaces cortos. Inténtalo de nuevo.');
-    }
-    throw error;
-  } finally {
-    clearTimeout(timeout);
-  }
-
-  if (!response.ok) {
-    throw new Error('El servicio para expandir el enlace corto no está disponible.');
-  }
-
-  const linkData = await response.json();
-  if (!linkData.success || typeof linkData.resolved_url !== 'string') {
-    throw new Error('No se pudo expandir el enlace corto. Prueba con otro enlace o pega las coordenadas.');
-  }
-  return extractMapCoordinates(linkData.resolved_url);
-}
-
-mapsForm.addEventListener('submit', async event => {
-  event.preventDefault();
-  mapsResult.classList.remove('error');
-  mapsCost.hidden = true;
-
-  mapsSubmit.disabled = true;
-  mapsSubmit.textContent = 'Calculando…';
-  mapsResult.textContent = 'Resolviendo ubicación y calculando la ruta…';
-
-  try {
-    const destination = await resolveMapCoordinates(document.getElementById('mapsLocation').value);
-    const routeUrl = new URL(
-      `https://router.project-osrm.org/route/v1/driving/${origin.longitude},${origin.latitude};${destination.longitude},${destination.latitude}`
-    );
-    routeUrl.searchParams.set('overview', 'false');
-
-    const response = await fetch(routeUrl);
-    if (!response.ok) throw new Error('El servicio de rutas no está disponible en este momento.');
-
-    const routeData = await response.json();
-    if (routeData.code !== 'Ok' || !routeData.routes || routeData.routes.length === 0) {
-      throw new Error('No se encontró una ruta en carretera entre estas ubicaciones.');
-    }
-
-    const distanceKm = routeData.routes[0].distance / 1000;
-    const formattedDistance = new Intl.NumberFormat('es-MX', { maximumFractionDigits: 1 }).format(distanceKm);
-    mapsResult.textContent = `Distancia estimada por carretera: ${formattedDistance} km.`;
-    mapsCost.hidden = false;
-  } catch (error) {
-    mapsResult.classList.add('error');
-    mapsResult.textContent = error instanceof TypeError
-      ? 'No se pudo conectar con el servicio de rutas. Revisa tu conexión e inténtalo de nuevo.'
-      : error.message || 'No se pudo consultar la ruta. Inténtalo de nuevo.';
-  } finally {
-    mapsSubmit.disabled = false;
-    mapsSubmit.textContent = 'Calcular distancia';
-  }
 });
 
 const thumbs = images.map((src, i) => {
@@ -408,14 +253,19 @@ function updateServiceLabels() {
     label.type = 'button';
     label.className = `service-label${position === 1 ? ' active' : ''}`;
     label.dataset.serviceIndex = String(index);
-    label.setAttribute('aria-label', `${position === 0 ? 'Anterior: ' : position === 2 ? 'Siguiente: ' : 'Actual: '}${card.dataset.title}`);
+    label.setAttribute('aria-label', `${position === 0 ? 'Anterior: ' : position === 2 ? 'Siguiente: ' : ''}${card.dataset.title}`);
     if (position === 1) label.setAttribute('aria-current', 'true');
 
-    const status = document.createElement('span');
-    status.textContent = position === 0 ? 'Anterior' : position === 2 ? 'Siguiente' : 'Actual';
     const title = document.createElement('strong');
     title.textContent = card.dataset.title;
-    label.append(status, title);
+
+    if (position !== 1) {
+      const status = document.createElement('span');
+      status.textContent = position === 0 ? 'Anterior' : 'Siguiente';
+      label.append(status, title);
+    } else {
+      label.append(title);
+    }
     label.addEventListener('click', () => selectService(index));
     serviceLabels.appendChild(label);
   });
